@@ -1,0 +1,95 @@
+.row {
+  display: contents;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row:last-child .cell {
+  border-bottom: none;
+}
+
+.row:hover .cell {
+  background: #FAFBFD;
+}
+
+.jobTitle {
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -.1px;
+}
+
+.dept, .qual {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.view {
+  justify-self: end;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.row:last-child .view {
+  border-bottom: none;
+}
+
+.row:hover .view {
+  background: #FAFBFD;
+}
+
+.view:hover {
+  color: var(--maroon);
+  transform: translateX(2px);
+}
+
+.view svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media(max-width:760px) {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+    column-gap: 12px;
+    padding: 18px 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row:last-child {
+    border-bottom: none;
+  }
+  .cell, .view {
+    padding: 0;
+    border-bottom: none;
+  }
+  .cell:nth-child(1), .dept, .qual, .date {
+    grid-column: 1;
+  }
+  .view {
+    grid-column: 2;
+    grid-row: 1/5;
+    align-self: center;
+  }
+  .row:hover .cell, .row:hover .view {
+    background: transparent;
+  }
+}
