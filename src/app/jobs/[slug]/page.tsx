@@ -177,6 +177,51 @@ export default async function JobDetailsPage({ params }: Props) {
                 </tbody>
               </table>
             </section>
+
+            {job.application_fee && (
+              <section className={styles.section}>
+                <h2 className={styles.sectionTitle}>Application Fee</h2>
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                  {job.application_fee}
+                </div>
+              </section>
+            )}
+
+            {job.important_dates && (
+              <section className={styles.section}>
+                <h2 className={styles.sectionTitle}>Important Dates</h2>
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                  {job.important_dates}
+                </div>
+              </section>
+            )}
+
+            {job.age_limit && (
+              <section className={styles.section}>
+                <h2 className={styles.sectionTitle}>Age Limit</h2>
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                  {job.age_limit}
+                </div>
+              </section>
+            )}
+
+            {job.selection_process && (
+              <section className={styles.section}>
+                <h2 className={styles.sectionTitle}>Selection Process</h2>
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                  {job.selection_process}
+                </div>
+              </section>
+            )}
+
+            {job.vacancy_details && (
+              <section className={styles.section}>
+                <h2 className={styles.sectionTitle}>Vacancy Details</h2>
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                  {job.vacancy_details}
+                </div>
+              </section>
+            )}
           </div>
 
           <aside>

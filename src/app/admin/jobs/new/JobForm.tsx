@@ -33,6 +33,11 @@ export default function JobForm() {
       salary: (formData.get('salary') as string) || null,
       locations: locations,
       last_date: (formData.get('last_date') as string) || null,
+      important_dates: (formData.get('important_dates') as string) || undefined,
+      application_fee: (formData.get('application_fee') as string) || undefined,
+      age_limit: (formData.get('age_limit') as string) || undefined,
+      selection_process: (formData.get('selection_process') as string) || undefined,
+      vacancy_details: (formData.get('vacancy_details') as string) || undefined,
       official_notification_url: (formData.get('official_notification_url') as string) || '',
       official_website: (formData.get('official_website') as string) || undefined,
       apply_online_url: (formData.get('apply_online_url') as string) || '',
@@ -47,7 +52,9 @@ export default function JobForm() {
       const result = await publishJob(data);
       if (result && !result.success) {
         setError(result.error || 'Validation failed. Please check your inputs.');
-        console.error(result.errors);
+        if (result.errors) {
+          console.error(result.errors);
+        }
       }
     } catch (err) {
       console.error(err);
@@ -120,6 +127,36 @@ export default function JobForm() {
                 <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', fontWeight: 500 }}>Application Last Date</td>
                 <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0' }}>
                   <input type="date" name="last_date" style={{ width: '100%', height: '40px', padding: '0 var(--spacing-3)', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)' }} />
+                </td>
+              </tr>
+              <tr>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', fontWeight: 500 }}>Important Dates (Optional)</td>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0' }}>
+                  <textarea name="important_dates" rows={4} placeholder={"Application Start Date: 13-07-2026\nLast Date to Apply: 10-08-2026\nExam Date: 20-09-2026"} style={{ width: '100%', padding: 'var(--spacing-3)', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)', outline: 'none', resize: 'vertical' }} />
+                </td>
+              </tr>
+              <tr>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', fontWeight: 500 }}>Application Fee (Optional)</td>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0' }}>
+                  <textarea name="application_fee" rows={4} placeholder={"General: ₹750\nSC/ST: ₹500\nPayment Mode: Online"} style={{ width: '100%', padding: 'var(--spacing-3)', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)', outline: 'none', resize: 'vertical' }} />
+                </td>
+              </tr>
+              <tr>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', fontWeight: 500 }}>Age Limit (Optional)</td>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0' }}>
+                  <textarea name="age_limit" rows={4} placeholder={"Minimum Age: 18 years\nMaximum Age: 33 years\nRelaxation: SC/ST 5 years"} style={{ width: '100%', padding: 'var(--spacing-3)', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)', outline: 'none', resize: 'vertical' }} />
+                </td>
+              </tr>
+              <tr>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', fontWeight: 500 }}>Selection Process (Optional)</td>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0' }}>
+                  <textarea name="selection_process" rows={4} placeholder={"Written Exam\nInterview\nDocument Verification"} style={{ width: '100%', padding: 'var(--spacing-3)', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)', outline: 'none', resize: 'vertical' }} />
+                </td>
+              </tr>
+              <tr>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', fontWeight: 500 }}>Vacancy Details (Optional)</td>
+                <td style={{ padding: 'var(--spacing-4)', borderBottom: '1px solid #e2e8f0' }}>
+                  <textarea name="vacancy_details" rows={4} placeholder={"KK Region: 1455 Posts\nRPC/NKK Region: 859 Posts"} style={{ width: '100%', padding: 'var(--spacing-3)', border: '1px solid #e2e8f0', borderRadius: 'var(--radius-md)', outline: 'none', resize: 'vertical' }} />
                 </td>
               </tr>
               <tr>
