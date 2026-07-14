@@ -1,0 +1,19 @@
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="32%" cy="28%" r="70%" fx="32%" fy="28%">
+      <stop offset="0%" stop-color="#0E1B36" />
+      <stop offset="100%" stop-color="#16264A" />
+    </radialGradient>
+  </defs>
+  <!-- Outer shadow ring to mimic box-shadow -->
+  <circle cx="24" cy="24" r="23" fill="none" stroke="rgba(184,144,61,0.14)" stroke-width="2" />
+  
+  <!-- Main seal background and border -->
+  <circle cx="24" cy="24" r="21" fill="url(#bg)" stroke="#B8903D" stroke-width="2" />
+  
+  <!-- Inset shadow effect -->
+  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1" />
+  
+  <!-- The Kannada Character -->
+  <text x="24" y="32" font-family="system-ui, serif" font-weight="700" font-size="23" fill="#E7CC90" text-anchor="middle">ಕ</text>
+</svg>
