@@ -29,10 +29,14 @@ export default function Footer() {
           <h4>Company</h4>
           <Link href="/about">About Us</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/telegram">
+          <a
+            href="https://t.me/KarnatakaGovJobs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 3 2.5 10.6c-1 .4-1 1.8.1 2.1l4.8 1.5 1.9 6.1c.3.9 1.5 1.1 2.1.4l2.7-3 4.9 3.7c.8.6 2 .2 2.2-.8l3.4-16c.2-1-.9-1.7-1.6-1.4Zm-11.5 12-1.1 3.4-.8-3.7 9.7-8.7c.3-.2 0-.6-.3-.4L8.1 13.2Z"/></svg>
             Telegram Channel
-          </Link>
+          </a>
         </div>
       </div>
       <div className={styles.footBottom}>

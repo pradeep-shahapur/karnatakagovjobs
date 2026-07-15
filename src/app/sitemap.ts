@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://karnatakagovjobs.com';
-  
+
   // Static Routes
   const routes = [
     '',
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'weekly' as const,
         priority: 0.9,
       }));
-      
+
       return [...routes, ...jobRoutes];
     }
   } catch (err) {

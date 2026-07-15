@@ -166,7 +166,7 @@
   display: contents;
 }
 
-.head > span {
+.head>span {
   display: flex;
   align-items: center;
   background: var(--sand);
@@ -183,12 +183,15 @@
   .hero {
     padding: 64px 20px 56px;
   }
+
   .main {
     padding: 16px 16px 60px;
   }
+
   .ledger {
     display: block;
   }
+
   .head {
     display: none;
   }

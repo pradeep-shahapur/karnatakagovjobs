@@ -64,17 +64,49 @@ export default async function SearchPage({
     <div className="container" style={{ padding: 'var(--spacing-16) var(--spacing-4)', minHeight: '60vh' }}>
       <h1 style={{ fontSize: '2rem', marginBottom: 'var(--spacing-8)' }}>Search Jobs</h1>
       
-      <form className={homeStyles.searchContainer} style={{ marginBottom: 'var(--spacing-12)' }} action="/search">
-        <SearchIcon className={homeStyles.searchIcon} size={24} aria-hidden="true" />
+      <form action="/search" style={{ 
+        display: 'flex',
+        alignItems: 'center',
+        width: '100%',
+        maxWidth: '700px',
+        backgroundColor: 'var(--paper)',
+        border: '1px solid var(--rule)',
+        borderRadius: 'var(--radius-xl)',
+        padding: 'var(--spacing-1) var(--spacing-1) var(--spacing-1) var(--spacing-4)',
+        boxShadow: 'var(--shadow-md, 0 4px 12px rgba(0,0,0,0.05))',
+        marginBottom: 'var(--spacing-12)'
+      }}>
+        <SearchIcon size={20} style={{ color: 'var(--ink-soft)' }} aria-hidden="true" />
         <input 
           type="text" 
           name="q"
           defaultValue={query}
-          className={homeStyles.searchInput} 
-          placeholder="Search by job title, qualification, district..." 
+          placeholder="Search by job title, qualification..." 
           aria-label="Search query"
+          style={{
+            flex: '1',
+            border: 'none',
+            outline: 'none',
+            fontSize: '1.05rem',
+            padding: 'var(--spacing-3) var(--spacing-3)',
+            color: 'var(--ink)',
+            backgroundColor: 'transparent',
+            minWidth: '0'
+          }}
         />
-        <button type="submit" className={homeStyles.searchButton} aria-label="Submit search">Search</button>
+        <button type="submit" aria-label="Submit search" style={{
+          backgroundColor: 'var(--maroon)',
+          color: 'var(--paper)',
+          border: 'none',
+          borderRadius: 'calc(var(--radius-xl) - 4px)',
+          padding: 'var(--spacing-3) var(--spacing-6)',
+          fontSize: '1rem',
+          fontWeight: '600',
+          cursor: 'pointer',
+          boxShadow: 'var(--shadow-sm)'
+        }}>
+          Search
+        </button>
       </form>
 
       {query && <p style={{ marginBottom: 'var(--spacing-6)' }}>Showing results for: <strong>{query}</strong></p>}
