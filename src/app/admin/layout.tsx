@@ -1,8 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { redirect } from 'next/navigation';
-import { LayoutDashboard, FileText, Map, Tag, LogOut, Settings, GraduationCap } from 'lucide-react';
+import { LayoutDashboard, FileText, LogOut } from 'lucide-react';
 import { logout } from '@/actions/authActions';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

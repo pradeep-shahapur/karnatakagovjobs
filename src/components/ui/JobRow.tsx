@@ -4,9 +4,11 @@ import styles from './JobRow.module.css';
 import { Database } from '@/types/database.types';
 
 type Job = Database['public']['Tables']['jobs']['Row'];
+export type PartialJob = Partial<Job> & Pick<Job, 'id' | 'title' | 'slug'>; // Require core fields
+
 interface JobRowProps {
-  job: Job;
-  department?: string;
+  job: PartialJob;
+  department?: string | null;
 }
 
 export function JobRow({ job, department }: JobRowProps) {

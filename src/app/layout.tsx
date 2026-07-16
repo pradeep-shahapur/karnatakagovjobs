@@ -32,9 +32,6 @@ export const metadata: Metadata = {
     title: 'KarnatakaGovJobs | Official Government Job Portal',
     description: 'Trusted platform for Karnataka Government Jobs, Central Government Jobs, and Private Jobs.',
   },
-  alternates: {
-    canonical: '/',
-  },
 };
 
 export default function RootLayout({

@@ -1,5 +1,5 @@
 import React from 'react';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { Metadata } from 'next';
 import { JobRow } from '@/components/ui/JobRow';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -36,7 +36,7 @@ export default async function SearchPage({
 }) {
   const resolvedSearchParams = await searchParams;
   const query = resolvedSearchParams.q || '';
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   let jobs = [];
 
@@ -124,7 +124,7 @@ export default async function SearchPage({
             {jobs.map((job) => (
               <JobRow 
                 key={job.id}
-                job={job as any} 
+                job={job} 
                 department={job.department} 
               />
             ))}

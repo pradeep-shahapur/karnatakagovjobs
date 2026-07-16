@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import styles from './page.module.css';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { JobRow } from '@/components/ui/JobRow';
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function Home() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const { data: allJobsData } = await supabase
     .from('jobs')
@@ -51,7 +51,7 @@ export default async function Home() {
           <span>View</span>
         </div>
         {jobs.map((job) => (
-          <JobRow key={job.id} job={job as any} department={job.department} />
+          <JobRow key={job.id} job={job} department={job.department} />
         ))}
       </div>
     );
@@ -76,7 +76,14 @@ export default async function Home() {
       />
       <section className={styles.hero}>
         <div className={styles.namaskara}>ಜೈ ಭುವನೇಶ್ವರಿ!</div>
-        <h1>Welcome to <span>KarnatakaGovJobs</span></h1>
+        <h1>
+          <span className={styles.animatedWordContainer}>
+            <span className={styles.word1}>Search</span>
+            <span className={styles.word2}>Explore</span>
+            <span className={styles.word3}>Apply</span>
+          </span>{' '}
+          at <span>KarnatakaGovJobs</span>
+        </h1>
         <p>The most trusted platform to discover the latest verified government and private recruitment notifications in Karnataka.</p>
         <form className={styles.searchBar} action="/search">
           <label htmlFor="search-input" className="sr-only" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', borderWidth: 0 }}>Search by job title or department</label>

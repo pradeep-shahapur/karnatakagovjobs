@@ -27,8 +27,8 @@ export default function JobForm() {
     const data: JobFormValues = {
       title: formData.get('title') as string,
       department: formData.get('department') as string,
-      sector: formData.get('sector') as any,
-      job_type: formData.get('job_type') as any,
+      sector: formData.get('sector') as JobFormValues['sector'],
+      job_type: formData.get('job_type') as JobFormValues['job_type'],
       posts: formData.get('posts') ? parseInt(formData.get('posts') as string) : null,
       salary: (formData.get('salary') as string) || null,
       locations: locations,
@@ -43,7 +43,7 @@ export default function JobForm() {
       apply_online_url: (formData.get('apply_online_url') as string) || '',
       description: (formData.get('description') as string) || undefined,
       is_featured: formData.get('is_featured') === 'on',
-      status: formData.get('status') as any,
+      status: formData.get('status') as JobFormValues['status'],
       qualifications: qualifications,
       categories: categories
     };

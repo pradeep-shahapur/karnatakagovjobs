@@ -1,5 +1,5 @@
 import React from 'react';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { Metadata } from 'next';
 import { JobRow } from '@/components/ui/JobRow';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CentralGovJobsPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const { data: jobs } = await supabase
     .from('jobs')
@@ -90,7 +90,7 @@ export default async function CentralGovJobsPage() {
             {jobs.map((job) => (
               <JobRow 
                 key={job.id}
-                job={job as any} 
+                job={job} 
                 department={job.department} 
               />
             ))}
