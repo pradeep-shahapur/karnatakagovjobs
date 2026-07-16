@@ -43,7 +43,7 @@
   color: var(--garnet);
   font-weight: 500;
   letter-spacing: .06em;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   font-size: 14px;
 }
 
@@ -55,7 +55,7 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .hero h1 span {
@@ -127,7 +127,7 @@
 .hero p {
   position: relative;
   max-width: 600px;
-  margin: 0 auto 36px;
+  margin: 0 auto 24px;
   color: var(--ink-soft);
   font-size: 17px;
   line-height: 1.6;
@@ -159,7 +159,7 @@
 }
 
 .searchBar input::placeholder {
-  color: #9AA2B4;
+  color: #64748B;
 }
 
 .searchBar button {
@@ -189,6 +189,8 @@
 .section {
   margin-top: 68px;
 }
+
+
 
 .sectionHead {
   display: flex;
@@ -249,11 +251,21 @@
 
 @media(max-width:760px) {
   .hero {
-    padding: 64px 20px 48px;
+    padding: 48px 16px 40px;
   }
 
   .main {
     padding: 16px 16px 60px;
+  }
+  
+  .sectionHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .sectionHead h2 {
+    font-size: 20px;
   }
 
   .ledger {

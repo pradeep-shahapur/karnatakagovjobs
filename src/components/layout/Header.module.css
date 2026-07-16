@@ -126,12 +126,16 @@
 
 @media(max-width:760px) {
   .header {
-    padding: 18px 20px;
-    column-gap: 16px;
+    padding: 12px 16px;
+    column-gap: 12px;
     display: flex;
     justify-content: space-between;
   }
   .nav {
     display: none;
+  }
+  .searchBtn {
+    padding: 7px 16px;
+    font-size: 12.5px;
   }
 }

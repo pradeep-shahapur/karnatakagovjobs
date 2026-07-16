@@ -84,7 +84,7 @@ export default async function Home() {
           </span>{' '}
           at <span>KarnatakaGovJobs</span>
         </h1>
-        <p>The most trusted platform to discover the latest verified government and private recruitment notifications in Karnataka.</p>
+        <p>Helping every aspirant in Karnataka find the right opportunity with confidence.</p>
         <form className={styles.searchBar} action="/search">
           <label htmlFor="search-input" className="sr-only" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', borderWidth: 0 }}>Search by job title or department</label>
           <input id="search-input" type="text" name="q" placeholder="Search by job title or department..." />
