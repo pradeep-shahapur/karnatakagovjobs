@@ -251,11 +251,24 @@
 
 @media(max-width:760px) {
   .hero {
-    padding: 48px 16px 40px;
+    padding: 48px 20px 40px;
   }
 
   .main {
-    padding: 16px 16px 60px;
+    padding: 16px 20px 60px;
+  }
+
+  .searchBar {
+    padding: 5px 5px 5px 16px;
+  }
+  
+  .searchBar input {
+    font-size: 14px;
+  }
+  
+  .searchBar button {
+    padding: 11px 22px;
+    font-size: 13.5px;
   }
   
   .sectionHead {
