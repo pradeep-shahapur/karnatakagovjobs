@@ -31,13 +31,16 @@ export default function AboutPage() {
       
       <div style={{ fontSize: '1.125rem', color: 'var(--color-text-secondary)', display: 'flex', flexDirection: 'column', gap: 'var(--spacing-6)' }}>
         <p>
-          Welcome to KarnatakaGovJobs. Our mission is to provide the most reliable, verified, and timely updates on government and private job notifications across Karnataka.
+          Welcome to KarnatakaGovJobs, your trusted platform for verified government and private job notifications across Karnataka.
         </p>
         <p>
-          Finding the right career opportunity should not be complicated. We curate notifications from KPSC, KSP, and various central and state departments into a single, clean, and accessible platform.
+          Our mission is to make job searching simple, reliable, and accessible. We collect and organize official recruitment notifications from Karnataka Government departments, Central Government organizations, public sector undertakings, and trusted private employers into one easy-to-use platform.
         </p>
         <p>
-          We take pride in keeping our platform clutter-free and easy to navigate so that you can focus on your preparation and application process.
+          Every job notification is carefully reviewed before publication, ensuring you receive accurate information, important dates, eligibility details, and official application links in one place.
+        </p>
+        <p>
+          Whether you&apos;re preparing for government exams or exploring private career opportunities, KarnatakaGovJobs is committed to helping you stay informed with timely and trustworthy updates.
         </p>
       </div>
     </div>

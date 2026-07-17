@@ -4,6 +4,9 @@ import Link from 'next/link';
 import styles from './page.module.css';
 import { createPublicClient } from '@/lib/supabase/public';
 import { JobRow } from '@/components/ui/JobRow';
+import { BrowseJobs } from '@/components/ui/BrowseJobs';
+import { SearchForm } from '@/components/ui/SearchForm';
+import { TelegramCTA } from '@/components/ui/TelegramCTA';
 
 export const metadata: Metadata = {
   title: 'KarnatakaGovJobs | Official Government Job Portal',
@@ -39,19 +42,17 @@ export default async function Home() {
 
   const renderJobTable = (jobs: any[], emptyTitle: string) => {
     if (jobs.length === 0) {
-      return <div>{emptyTitle}</div>;
+      return <div className={styles.emptyState}>{emptyTitle}</div>;
     }
     return (
       <div className={styles.ledger}>
         <div className={`${styles.row} ${styles.head}`}>
           <span>Job Title</span>
-          <span>Department</span>
-          <span>Qualification</span>
           <span>Last Date</span>
-          <span>View</span>
+          <span>Action</span>
         </div>
         {jobs.map((job) => (
-          <JobRow key={job.id} job={job} department={job.department} />
+          <JobRow key={job.id} job={job} />
         ))}
       </div>
     );
@@ -79,23 +80,31 @@ export default async function Home() {
         <h1>
           <span className={styles.animatedWordContainer}>
             <span className={styles.word1}>Search</span>
-            <span className={styles.word2}>Explore</span>
+            <span className={styles.word2}>Select</span>
             <span className={styles.word3}>Apply</span>
           </span>{' '}
           at <span>KarnatakaGovJobs</span>
         </h1>
         <p>Helping every aspirant in Karnataka find the right opportunity with confidence.</p>
-        <form className={styles.searchBar} action="/search">
-          <label htmlFor="search-input" className="sr-only" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', borderWidth: 0 }}>Search by job title or department</label>
-          <input id="search-input" type="text" name="q" placeholder="Search by job title or department..." />
-          <button type="submit">Search</button>
-        </form>
+        <SearchForm 
+          className={styles.searchBar} 
+          showIcon={false}
+          inputStyle={{
+            flex: '1',
+            border: 'none',
+            outline: 'none',
+            fontSize: '15px',
+            fontFamily: 'var(--font-sans)',
+            color: 'var(--ink)',
+            background: 'transparent'
+          }}
+        />
       </section>
 
       <main className={styles.main}>
         <div className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2>Latest Karnataka Government Jobs</h2>
+            <h2>Latest Karnataka Govt Jobs</h2>
             <Link href="/karnataka-government-jobs">View all &rarr;</Link>
           </div>
           {renderJobTable(karnatakaJobs, "No active Karnataka Government Jobs available.")}
@@ -103,7 +112,7 @@ export default async function Home() {
 
         <div className={styles.section}>
           <div className={styles.sectionHead}>
-            <h2>Latest Central Government Jobs</h2>
+            <h2>Latest Central Govt Jobs</h2>
             <Link href="/central-government-jobs">View all &rarr;</Link>
           </div>
           {renderJobTable(centralJobs, "No active Central Government Jobs available.")}
@@ -116,6 +125,9 @@ export default async function Home() {
           </div>
           {renderJobTable(privateJobs, "No active Private Jobs available.")}
         </div>
+
+        <BrowseJobs />
+        <TelegramCTA />
       </main>
     </>
   );

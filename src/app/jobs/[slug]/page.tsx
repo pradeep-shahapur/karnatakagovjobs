@@ -120,7 +120,7 @@ export default async function JobDetailsPage({ params }: Props) {
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>Overview</h2>
               {job.description && (
-                <div style={{ marginBottom: 'var(--spacing-6)', lineHeight: 1.6, color: 'var(--color-text-secondary)', whiteSpace: 'pre-wrap' }}>
+                <div style={{ marginBottom: 'var(--spacing-6)', lineHeight: 1.6, color: 'var(--color-text-secondary)', whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
                   {job.description}
                 </div>
               )}
@@ -181,7 +181,7 @@ export default async function JobDetailsPage({ params }: Props) {
             {job.application_fee && (
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Application Fee</h2>
-                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'break-word', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
                   {job.application_fee}
                 </div>
               </section>
@@ -190,7 +190,7 @@ export default async function JobDetailsPage({ params }: Props) {
             {job.important_dates && (
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Important Dates</h2>
-                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'break-word', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
                   {job.important_dates}
                 </div>
               </section>
@@ -199,7 +199,7 @@ export default async function JobDetailsPage({ params }: Props) {
             {job.age_limit && (
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Age Limit</h2>
-                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'break-word', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
                   {job.age_limit}
                 </div>
               </section>
@@ -208,7 +208,7 @@ export default async function JobDetailsPage({ params }: Props) {
             {job.selection_process && (
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Selection Process</h2>
-                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'break-word', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
                   {job.selection_process}
                 </div>
               </section>
@@ -217,7 +217,7 @@ export default async function JobDetailsPage({ params }: Props) {
             {job.vacancy_details && (
               <section className={styles.section}>
                 <h2 className={styles.sectionTitle}>Vacancy Details</h2>
-                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
+                <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', overflowWrap: 'break-word', lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
                   {job.vacancy_details}
                 </div>
               </section>

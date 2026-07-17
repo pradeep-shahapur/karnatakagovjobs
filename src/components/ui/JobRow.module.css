@@ -5,8 +5,9 @@
 .cell {
   display: flex;
   align-items: center;
-  padding: 20px 24px;
+  padding: 16px 24px;
   border-bottom: 1px solid var(--rule);
+  transition: background-color var(--transition-fast);
 }
 
 .row:last-child .cell {
@@ -14,82 +15,81 @@
 }
 
 .row:hover .cell {
-  background: #FAFBFD;
+  background: var(--sand);
 }
 
 .jobTitle {
+  font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -.1px;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.4;
+  transition: color var(--transition-fast);
 }
 
-.dept, .qual {
-  font-size: 14.5px;
-  color: var(--ink-soft);
+.row:hover .jobTitle {
+  color: var(--maroon);
 }
 
 .date {
   font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink);
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 
-.view {
-  justify-self: end;
-  align-self: center;
+.actionCell {
+  justify-content: flex-end;
+}
+
+.applyBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-soft);
-  text-decoration: none;
-  transition: color .2s ease, transform .2s ease;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.row:last-child .view {
-  border-bottom: none;
-}
-
-.row:hover .view {
-  background: #FAFBFD;
-}
-
-.view:hover {
+  padding: 8px 20px;
+  background-color: var(--sand);
   color: var(--maroon);
-  transform: translateX(2px);
+  font-weight: 600;
+  font-size: 13.5px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  transition: all var(--transition-fast);
 }
 
-.view svg {
-  width: 18px;
-  height: 18px;
+.applyBtn:hover {
+  background-color: var(--maroon);
+  color: var(--gold-soft);
+  border-color: var(--maroon);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px rgba(22, 38, 74, 0.2);
 }
 
 @media(max-width:760px) {
   .row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    row-gap: 6px;
-    column-gap: 12px;
-    padding: 18px 18px;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--rule);
+    gap: 12px;
   }
   .row:last-child {
     border-bottom: none;
   }
-  .cell, .view {
+  .cell {
     padding: 0;
     border-bottom: none;
   }
-  .cell:nth-child(1), .dept, .qual, .date {
-    grid-column: 1;
-  }
-  .view {
-    grid-column: 2;
-    grid-row: 1/5;
-    align-self: center;
-  }
-  .row:hover .cell, .row:hover .view {
+  .row:hover .cell, .row:hover {
     background: transparent;
+  }
+  .date {
+    font-size: 12.5px;
+  }
+  .actionCell {
+    justify-content: flex-start;
+    margin-top: 4px;
   }
 }

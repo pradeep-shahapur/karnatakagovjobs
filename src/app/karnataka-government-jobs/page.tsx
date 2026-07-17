@@ -82,16 +82,13 @@ export default async function KarnatakaGovJobsPage() {
           <div className={homeStyles.ledger}>
             <div className={`${homeStyles.row} ${homeStyles.head}`}>
               <span>Job Title</span>
-              <span>Department</span>
-              <span>Qualification</span>
               <span>Last Date</span>
-              <span>View</span>
+              <span>Action</span>
             </div>
             {jobs.map((job) => (
               <JobRow 
                 key={job.id}
                 job={job} 
-                department={job.department} 
               />
             ))}
           </div>
