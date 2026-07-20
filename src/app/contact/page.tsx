@@ -26,10 +26,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="container" style={{ padding: 'var(--spacing-16) var(--spacing-4)', minHeight: '60vh', maxWidth: '800px' }}>
+    <div className="container" style={{ padding: 'var(--spacing-16) var(--spacing-4)', minHeight: '60vh', maxWidth: '800px', textAlign: 'center' }}>
       <h1 style={{ fontSize: '2.5rem', marginBottom: 'var(--spacing-8)' }}>Contact Us</h1>
       
-      <div style={{ fontSize: '1.125rem', color: 'var(--color-text-secondary)', display: 'flex', flexDirection: 'column', gap: 'var(--spacing-6)' }}>
+      <div style={{ fontSize: '1.125rem', color: 'var(--color-text-secondary)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--spacing-6)' }}>
         <p>
           We would love to hear from you. Whether you have a question about a job notification, need assistance, or have feedback about our platform, please reach out.
         </p>
